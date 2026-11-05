@@ -14,7 +14,7 @@ export default function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-2 sm:top-4 z-50 px-2 sm:px-4 xl:px-6">
-      <div className="mx-auto flex max-w-7xl items-center justify-between rounded-full border border-gold-400/30 bg-ink/95 px-3 sm:px-4 xl:px-6 py-1.5 sm:py-2 text-white shadow-2xl shadow-black/25 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-7xl items-center justify-between rounded-full border border-[#d9b36c]/30 bg-[#12060c]/95 px-3 sm:px-4 xl:px-6 py-1.5 sm:py-2 text-white shadow-2xl shadow-black/25 backdrop-blur-xl">
         <Link href="/" className="flex items-center pl-0.5 sm:pl-1 xl:pl-2 shrink-0" aria-label={`${site.name} - ${site.tagline}`}>
           <Image
             src={site.logo}
@@ -38,13 +38,13 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <Link href="/book-a-consultation" className="group hidden items-center gap-1.5 lg:gap-2 rounded-full bg-gold-400 py-1.5 pl-3 pr-1 text-xs xl:pl-4 xl:pr-1.5 xl:text-sm font-semibold text-ink transition hover:bg-gold-300 sm:flex whitespace-nowrap">
-            <span>Book a Consultation</span>
-            <span className="grid h-6 w-6 xl:h-7 xl:w-7 place-items-center rounded-full bg-ink text-gold-400 transition-all duration-300 group-hover:rotate-45 group-hover:bg-forest-900">
+          <Link href={(site as any).cta?.href || "/book-a-consultation"} className="group hidden items-center gap-1.5 lg:gap-2 rounded-full bg-[#d9b36c] py-1.5 pl-3 pr-1 text-xs xl:pl-4 xl:pr-1.5 xl:text-sm font-semibold text-[#12060c] transition hover:bg-[#f1dcae] sm:flex whitespace-nowrap">
+            <span>{(site as any).cta?.label || "Book a Consultation"}</span>
+            <span className="grid h-6 w-6 xl:h-7 xl:w-7 place-items-center rounded-full bg-[#12060c] text-[#d9b36c] transition-all duration-300 group-hover:rotate-45 group-hover:bg-[#1e0a14]">
               <ArrowUpRight size={14} />
             </span>
           </Link>
-          <button aria-label="Menu" onClick={() => setOpen(true)} className="grid h-9 w-9 sm:h-10 sm:w-10 place-items-center rounded-full bg-white/10 text-white transition-colors duration-300 hover:bg-gold-400 hover:text-ink lg:hidden">
+          <button aria-label="Menu" onClick={() => setOpen(true)} className="grid h-9 w-9 sm:h-10 sm:w-10 place-items-center rounded-full bg-white/10 text-white transition-colors duration-300 hover:bg-[#d9b36c] hover:text-[#12060c] lg:hidden">
             <Menu size={20} />
           </button>
         </div>
@@ -53,7 +53,7 @@ export default function Navbar() {
       <AnimatePresence>
         {open && (
           <>
-            {/* Dark Frosted Glass Backdrop */}
+            {/* Backdrop */}
             <motion.div
               key="backdrop"
               initial={{ opacity: 0 }}
@@ -65,17 +65,17 @@ export default function Navbar() {
               aria-hidden="true"
             />
 
-            {/* Right-Side Premium Slide Drawer */}
+            {/* Drawer */}
             <motion.aside
               key="drawer"
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 28, stiffness: 280 }}
-              className="fixed bottom-0 right-0 top-0 z-50 flex w-[85vw] max-w-sm flex-col justify-between border-l border-gold-400/25 bg-[#12060c] p-6 text-white shadow-2xl overflow-y-auto sm:w-[380px]"
+              className="fixed bottom-0 right-0 top-0 z-50 flex w-[85vw] max-w-sm flex-col justify-between border-l border-[#d9b36c]/25 bg-[#12060c] p-6 text-white shadow-2xl overflow-y-auto sm:w-[380px]"
               aria-label="Mobile Navigation Drawer"
             >
-              {/* Drawer Header */}
+              {/* Drawer header */}
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <Image
                   src={site.logo}
@@ -87,13 +87,13 @@ export default function Navbar() {
                 <button
                   aria-label="Close menu"
                   onClick={() => setOpen(false)}
-                  className="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/5 text-white/80 transition hover:border-gold-400 hover:bg-gold-400 hover:text-ink"
+                  className="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/5 text-white/80 transition hover:border-[#d9b36c] hover:bg-[#d9b36c] hover:text-[#12060c]"
                 >
                   <X size={19} />
                 </button>
               </div>
 
-              {/* Navigation Links with Refined Font Size */}
+              {/* Nav links */}
               <nav className="my-6 flex flex-1 flex-col justify-center space-y-1">
                 {nav.map((n, i) => {
                   const isCurrent = active(n.href);
@@ -109,29 +109,29 @@ export default function Navbar() {
                         onClick={() => setOpen(false)}
                         className={`group flex items-center justify-between rounded-xl px-3.5 py-3 transition-colors ${
                           isCurrent
-                            ? "bg-gold-400/15 text-gold-300 font-semibold border-l-2 border-gold-400"
-                            : "text-white/85 hover:bg-white/5 hover:text-gold-300"
+                            ? "bg-[#d9b36c]/15 text-[#f1dcae] font-semibold border-l-2 border-[#d9b36c]"
+                            : "text-white/85 hover:bg-white/5 hover:text-[#f1dcae]"
                         }`}
                       >
                         <span className="flex items-center gap-3">
-                          <span className="text-[11px] font-semibold text-gold-400/70 tracking-widest">0{i + 1}</span>
-                          <span className="font-title text-base sm:text-lg">{n.label}</span>
+                          <span className="text-[11px] font-semibold text-[#d9b36c]/70 tracking-widest">0{i + 1}</span>
+                          <span className="font-[family-name:var(--font-title)] text-base sm:text-lg">{n.label}</span>
                         </span>
-                        <ArrowUpRight size={16} className={`transition-all ${isCurrent ? "opacity-100 text-gold-400" : "opacity-0 group-hover:opacity-100 text-gold-400"}`} />
+                        <ArrowUpRight size={16} className={`transition-all ${isCurrent ? "opacity-100 text-[#d9b36c]" : "opacity-0 group-hover:opacity-100 text-[#d9b36c]"}`} />
                       </Link>
                     </motion.div>
                   );
                 })}
               </nav>
 
-              {/* Drawer Footer & Direct CTA */}
+              {/* Drawer footer */}
               <div className="border-t border-white/10 pt-5">
                 <Link
-                  href="/book-a-consultation"
+                  href={(site as any).cta?.href || "/book-a-consultation"}
                   onClick={() => setOpen(false)}
-                  className="btn-gold w-full flex justify-center py-3 text-sm font-semibold"
+                  className="relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-[#b98a3e] via-[#d9b36c] to-[#b98a3e] bg-[length:200%_100%] px-5 py-3 text-sm font-semibold text-[#12060c] shadow-lg shadow-[#b98a3e]/30 transition-transform duration-300 hover:scale-[1.04] hover:animate-shine"
                 >
-                  Book a Consultation
+                  {(site as any).cta?.label || "Book a Consultation"}
                 </Link>
               </div>
             </motion.aside>

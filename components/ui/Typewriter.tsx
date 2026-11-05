@@ -20,7 +20,7 @@ export default function Typewriter({ words, className }: { words: string[]; clas
   return (
     <span className={className}>
       {words[i].slice(0, n)}
-      <span className="ml-0.5 inline-block w-[2px] translate-y-[2px] animate-pulse bg-gold-400">&nbsp;</span>
+      <span className="ml-0.5 inline-block w-[2px] translate-y-[2px] animate-pulse bg-[#d9b36c]">&nbsp;</span>
     </span>
   );
 }

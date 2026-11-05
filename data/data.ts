@@ -1,18 +1,41 @@
+import type { Variants } from "framer-motion";
 import siteData from "./siteData.json";
 
-// Root-level exports from JSON
+// Root-level site data
 export const siteDataJson = siteData;
-export const variants = siteData.variants;
 export const components = siteData.components;
 
-// Template Architecture exports
+// Template data
 export const templateData = siteData.Law;
 export const templateComponents = templateData.templateComponents;
 export const lawTemplate = templateComponents["template-1"];
 export const investmentTemplate = lawTemplate;
 export const sections = templateData.sections;
 
-// Structured content matching Investment template structure
+// Design tokens
+export const fonts = {
+  ...templateData.fonts,
+  title: templateData.fonts.heading,
+  googleFontsUrl: templateData.fonts.googleFontsHref,
+};
+export const ui = templateData.ui;
+
+const motion = templateData.motion;
+export const ease = motion.ease as [number, number, number, number];
+export const fadeUp = motion.fadeUp as unknown as Variants;
+export const fadeLeft = motion.fadeLeft as unknown as Variants;
+export const fadeRight = motion.fadeRight as unknown as Variants;
+export const zoomIn = motion.zoomIn as unknown as Variants;
+export const wordReveal = motion.wordReveal as unknown as Variants;
+export const clipReveal = motion.clipReveal as unknown as Variants;
+export const cardPop = motion.cardPop as unknown as Variants;
+export const wordIn = motion.wordIn as unknown as Variants;
+export const stagger = (delay = 0.1, start = 0): Variants => ({
+  hidden: {},
+  show: { transition: { staggerChildren: delay, delayChildren: start } },
+});
+
+// Section variants mapping
 export const lawContent = {
   heroes: {
     about: sections.Hero.variants.LawAboutHero1,
@@ -74,7 +97,7 @@ export const lawContent = {
 
 export const investmentContent = lawContent;
 
-// Direct named component data exports for 100% backward compatibility
+// Component data exports
 export const site = siteData.components.site;
 export const nav = siteData.components.nav;
 export const footer = siteData.components.footer;
@@ -83,7 +106,9 @@ export const hero = siteData.components.hero;
 export const marquee = siteData.components.marquee;
 export const stats = siteData.components.stats;
 export const about = siteData.components.about;
+export const contact = siteData.components.contact;
 export const services = siteData.components.services;
+
 export interface ServiceDetailData {
   overview: string;
   features: string[];
@@ -121,7 +146,7 @@ export const slugify = (t: string): string =>
     .trim()
     .replace(/\s+/g, "-");
 
-// Typed Team helper accessors
+// Team helpers
 export type TeamMember = (typeof enrichedMembersType)[0];
 type EnrichedMember = (typeof siteData.components.team.members)[0];
 declare const enrichedMembersType: EnrichedMember[];
@@ -138,7 +163,7 @@ export const getTeamBySlug = (slug: string): EnrichedMember | null => {
   return normalized in members ? members[normalized] : null;
 };
 
-// Typed Service helper accessors
+// Service helpers
 export type ServiceDetailItem = typeof siteData.components.serviceDetails["corporate-commercial-law"];
 
 export const getAllServiceSlugs = (): string[] => {
@@ -153,7 +178,7 @@ export const getServiceBySlug = (slug: string): ServiceDetailItem | null => {
   return normalized in servicesMap ? servicesMap[normalized] : null;
 };
 
-// Typed Blog helper accessors
+// Blog helpers
 export type BlogDetailItem = typeof sections.BlogDetailContent.variants.LawBlogDetail1.blogs[keyof typeof sections.BlogDetailContent.variants.LawBlogDetail1.blogs];
 
 export const getAllBlogSlugs = (): string[] => {

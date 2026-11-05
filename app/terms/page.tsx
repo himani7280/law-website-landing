@@ -18,7 +18,7 @@ export default function Page() {
       </p>
       <p>
         For inquiries regarding representation or terms, contact our chambers at{" "}
-        <a className="font-semibold text-gold-600" href={`mailto:${site.email}`}>
+        <a className="font-semibold text-[#8f6a2a]" href={`mailto:${site.email}`}>
           {site.email}
         </a>
         .

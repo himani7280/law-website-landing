@@ -1,18 +1,35 @@
 {
-  "variants": {
-    "theme": {
-      "primary": "#d9b36c",
-      "accent": "#b98a3e",
-      "background": "#f8f1e7",
-      "dark": "#12060c",
-      "forest": "#1e0a14"
-    },
-    "animation": {
-      "staggerDelay": 0.12,
-      "fadeDuration": 0.6
-    }
-  },
   "Law": {
+    "fonts": {
+      "googleFontsHref": "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Manrope:wght@200..800&display=swap",
+      "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Manrope:wght@200..800&display=swap",
+      "heading": {
+        "family": "Fraunces",
+        "fontFamily": "\"Fraunces\", Georgia, serif",
+        "weights": [
+          "300",
+          "400",
+          "500",
+          "600",
+          "700",
+          "800",
+          "900"
+        ]
+      },
+      "body": {
+        "family": "Manrope",
+        "fontFamily": "\"Manrope\", system-ui, sans-serif",
+        "weights": [
+          "200",
+          "300",
+          "400",
+          "500",
+          "600",
+          "700",
+          "800"
+        ]
+      }
+    },
     "templateComponents": {
       "template-1": {
         "shared": {
@@ -24,32 +41,26 @@
             "components": [
               {
                 "key": "Hero",
-                "variant": "LawHomeHero1",
                 "component": "LawHomeHero1"
               },
               {
                 "key": "Marquee",
-                "variant": "LawMarquee1",
                 "component": "LawMarquee1"
               },
               {
                 "key": "About",
-                "variant": "LawAbout1",
                 "component": "LawAbout1"
               },
               {
                 "key": "Stats",
-                "variant": "LawStats1",
                 "component": "LawStats1"
               },
               {
                 "key": "Testimonials",
-                "variant": "LawTestimonials1",
                 "component": "LawTestimonials1"
               },
               {
                 "key": "Cta",
-                "variant": "LawCta1",
                 "component": "LawCta1"
               }
             ]
@@ -58,22 +69,18 @@
             "components": [
               {
                 "key": "Hero",
-                "variant": "LawAboutHero1",
                 "component": "LawAboutHero1"
               },
               {
                 "key": "About",
-                "variant": "LawAboutPage1",
                 "component": "LawAboutPage1"
               },
               {
                 "key": "Timeline",
-                "variant": "LawTimeline1",
                 "component": "LawTimeline1"
               },
               {
                 "key": "PhotoStrip",
-                "variant": "LawPhotoStrip1",
                 "component": "LawPhotoStrip1"
               }
             ]
@@ -82,17 +89,14 @@
             "components": [
               {
                 "key": "Hero",
-                "variant": "LawServicesHero1",
                 "component": "LawServicesHero1"
               },
               {
                 "key": "Process",
-                "variant": "LawProcess1",
                 "component": "LawProcess1"
               },
               {
                 "key": "Services",
-                "variant": "LawServices1",
                 "component": "LawServices1"
               }
             ]
@@ -101,12 +105,10 @@
             "components": [
               {
                 "key": "Hero",
-                "variant": "LawPortfolioHero1",
                 "component": "LawPortfolioHero1"
               },
               {
                 "key": "Portfolio",
-                "variant": "LawPortfolio1",
                 "component": "LawPortfolio1"
               }
             ]
@@ -115,12 +117,10 @@
             "components": [
               {
                 "key": "Hero",
-                "variant": "LawBlogHero1",
                 "component": "LawBlogHero1"
               },
               {
                 "key": "BlogPage",
-                "variant": "LawBlogPage1",
                 "component": "LawBlogPage1"
               }
             ]
@@ -129,12 +129,10 @@
             "components": [
               {
                 "key": "Hero",
-                "variant": "LawContactHero1",
                 "component": "LawContactHero1"
               },
               {
                 "key": "ContactForm",
-                "variant": "LawContactForm1",
                 "component": "LawContactForm1"
               }
             ]
@@ -143,12 +141,10 @@
             "components": [
               {
                 "key": "Hero",
-                "variant": "LawFaqHero1",
                 "component": "LawFaqHero1"
               },
               {
                 "key": "Faq",
-                "variant": "LawFaq1",
                 "component": "LawFaq1"
               }
             ]
@@ -157,12 +153,10 @@
             "components": [
               {
                 "key": "Hero",
-                "variant": "LawOurTeamHero1",
                 "component": "LawOurTeamHero1"
               },
               {
                 "key": "Team",
-                "variant": "LawTeam1",
                 "component": "LawTeam1"
               }
             ]
@@ -171,12 +165,10 @@
             "components": [
               {
                 "key": "Hero",
-                "variant": "LawTestimonialsHero1",
                 "component": "LawTestimonialsHero1"
               },
               {
                 "key": "Reviews",
-                "variant": "LawReviews1",
                 "component": "LawReviews1"
               }
             ]
@@ -185,12 +177,10 @@
             "components": [
               {
                 "key": "Hero",
-                "variant": "LawConsultationHero1",
                 "component": "LawConsultationHero1"
               },
               {
                 "key": "Consultation",
-                "variant": "LawConsultation1",
                 "component": "LawConsultation1"
               }
             ]
@@ -199,12 +189,10 @@
             "components": [
               {
                 "key": "Hero",
-                "variant": "LawPrivacyHero1",
                 "component": "LawPrivacyHero1"
               },
               {
                 "key": "Policy",
-                "variant": "LawPrivacyPolicy1",
                 "component": "LawPrivacyPolicy1"
               }
             ]
@@ -213,12 +201,10 @@
             "components": [
               {
                 "key": "Hero",
-                "variant": "LawThankYouHero1",
                 "component": "LawThankYouHero1"
               },
               {
                 "key": "ThankYou",
-                "variant": "LawThankYou1",
                 "component": "LawThankYou1"
               }
             ]
@@ -348,7 +334,12 @@
             },
             "image": "/taraju-scales.webp",
             "floatImage": "/hero-advocate.webp",
-            "badge": "Advocates & Legal Consultants",
+            "badge": {
+              "value": "25+",
+              "label": "Years of Trial Excellence",
+              "number": 25,
+              "suffix": "+"
+            },
             "rotating": [
               "Supreme Court Litigation",
               "Corporate & M&A Advisory",
@@ -393,14 +384,85 @@
                 "UNYIELDING",
                 "RIGHTS."
               ]
-            }
+            },
+            "brandName": "Veyra Legal",
+            "brandTicker": "VEYRA LEGAL • ADVOCATES & LEGAL CONSULTANTS • VEYRA LEGAL • ADVOCATES & LEGAL CONSULTANTS •",
+            "brandPartners": [
+              {
+                "id": 1,
+                "name": "Supreme Court of India",
+                "badge": "Appellate Bench",
+                "type": "Judicial Authority"
+              },
+              {
+                "id": 2,
+                "name": "ICC International Arbitration",
+                "badge": "Tribunal",
+                "type": "Arbitration Forum"
+              },
+              {
+                "id": 3,
+                "name": "Zenith Global Technologies",
+                "badge": "Corporate Client",
+                "type": "Fortune 500"
+              },
+              {
+                "id": 4,
+                "name": "National Company Law Tribunal",
+                "badge": "IBC Bench",
+                "type": "Tribunal"
+              },
+              {
+                "id": 5,
+                "name": "Apex InfraCorp",
+                "badge": "Infrastructure Client",
+                "type": "Enterprise"
+              },
+              {
+                "id": 6,
+                "name": "Competition Commission",
+                "badge": "Regulatory Authority",
+                "type": "Regulatory"
+              },
+              {
+                "id": 7,
+                "name": "Matrix Health Ventures",
+                "badge": "Healthcare Client",
+                "type": "Enterprise"
+              },
+              {
+                "id": 8,
+                "name": "High Court Appellate Bench",
+                "badge": "Constitutional Bench",
+                "type": "Judicial Authority"
+              },
+              {
+                "id": 9,
+                "name": "Indus Commercial Bank",
+                "badge": "Financial Institution",
+                "type": "Banking"
+              },
+              {
+                "id": 10,
+                "name": "Blackstone Advisory Partners",
+                "badge": "Private Equity",
+                "type": "Institutional"
+              }
+            ],
+            "advocatesPrefix": "Advocates in",
+            "circleText": "Litigation • Corporate • Arbitration • Counsel • ",
+            "circleMonogram": "VL"
           }
         }
       },
       "About": {
         "variants": {
           "LawAbout1": {
-            "badge": "ABOUT VEYRA LEGAL",
+            "badge": {
+              "value": 25,
+              "suffix": "+",
+              "label": "Years Jurisprudence"
+            },
             "titleStart": "An Unyielding Bastion",
             "titleMiddle": "of Justice &",
             "titleHighlight": "Strategic Legal Counsel",
@@ -1056,7 +1118,8 @@
                 "quote": "Their corporate legal team drafted our cross-border agreements and steered our Series B funding through complex FDI regulations with impeccable precision.",
                 "text": "Their corporate legal team drafted our cross-border agreements and steered our Series B funding through complex FDI regulations with impeccable precision."
               }
-            ]
+            ],
+            "bgImage": "/portfolio-books.webp"
           }
         }
       },
@@ -1590,7 +1653,10 @@
               "buttonText": "Schedule Consultation",
               "buttonLink": "/book-a-consultation"
             },
-            "title": "Clear Answers &\nLegal Guidance"
+            "title": "Clear Answers &\nLegal Guidance",
+            "cardSubtitle": "Confidential Legal Advisory",
+            "cardTitle": "Have Specific Case Questions?",
+            "cardDescription": "Our Senior Advocates evaluate case briefs under strict privilege."
           }
         }
       },
@@ -2225,7 +2291,16 @@
                 "text": "A decisive, fixed-fee representation proposal and procedural roadmap is finalized.",
                 "image": "/portfolio-roadmap.webp"
               }
-            ]
+            ],
+            "badge": "Brief received",
+            "typewriterPrefix": "Empowering Clients With",
+            "rotating": [
+              "Supreme Court Advocates",
+              "Corporate Counsel",
+              "Litigation Strategists",
+              "Arbitration Counsel"
+            ],
+            "subtitle": "Uncompromising Legal Advocacy & Strategic Defense"
           }
         }
       },
@@ -2537,6 +2612,177 @@
           }
         }
       }
+    },
+    "ui": {
+      "grain": "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")"
+    },
+    "motion": {
+      "ease": [
+        0.22,
+        1,
+        0.36,
+        1
+      ],
+      "fadeUp": {
+        "hidden": {
+          "opacity": 0,
+          "y": 32
+        },
+        "show": {
+          "opacity": 1,
+          "y": 0,
+          "transition": {
+            "duration": 0.7,
+            "ease": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          }
+        }
+      },
+      "fadeLeft": {
+        "hidden": {
+          "opacity": 0,
+          "x": -50
+        },
+        "show": {
+          "opacity": 1,
+          "x": 0,
+          "transition": {
+            "duration": 0.7,
+            "ease": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          }
+        }
+      },
+      "fadeRight": {
+        "hidden": {
+          "opacity": 0,
+          "x": 50
+        },
+        "show": {
+          "opacity": 1,
+          "x": 0,
+          "transition": {
+            "duration": 0.7,
+            "ease": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          }
+        }
+      },
+      "zoomIn": {
+        "hidden": {
+          "opacity": 0,
+          "scale": 0.85
+        },
+        "show": {
+          "opacity": 1,
+          "scale": 1,
+          "transition": {
+            "duration": 0.7,
+            "ease": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          }
+        }
+      },
+      "wordReveal": {
+        "hidden": {
+          "y": "100%",
+          "opacity": 0
+        },
+        "show": {
+          "y": "0%",
+          "opacity": 1,
+          "transition": {
+            "duration": 0.7,
+            "ease": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          }
+        }
+      },
+      "clipReveal": {
+        "hidden": {
+          "clipPath": "inset(0 100% 0 0)"
+        },
+        "show": {
+          "clipPath": "inset(0 0% 0 0)",
+          "transition": {
+            "duration": 1.1,
+            "ease": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          }
+        }
+      },
+      "cardPop": {
+        "hidden": {
+          "opacity": 0,
+          "y": 70,
+          "scale": 0.82,
+          "rotateX": 28,
+          "transformPerspective": 900,
+          "filter": "blur(8px)"
+        },
+        "show": {
+          "opacity": 1,
+          "y": 0,
+          "scale": 1,
+          "rotateX": 0,
+          "transformPerspective": 900,
+          "filter": "blur(0px)",
+          "transition": {
+            "duration": 0.95,
+            "ease": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          }
+        }
+      },
+      "wordIn": {
+        "hidden": {
+          "opacity": 0,
+          "y": 14,
+          "filter": "blur(6px)"
+        },
+        "show": {
+          "opacity": 1,
+          "y": 0,
+          "filter": "blur(0px)",
+          "transition": {
+            "duration": 0.5,
+            "ease": [
+              0.22,
+              1,
+              0.36,
+              1
+            ]
+          }
+        }
+      }
     }
   },
   "components": {
@@ -2566,7 +2812,11 @@
           "label": "YouTube",
           "href": "https://www.youtube.com/"
         }
-      ]
+      ],
+      "cta": {
+        "label": "Book a Consultation",
+        "href": "/book-a-consultation"
+      }
     },
     "nav": [
       {
@@ -2651,7 +2901,14 @@
           "label": "Schedule Consultation",
           "href": "/book-a-consultation"
         }
-      ]
+      ],
+      "linksTitle": "Quick Links",
+      "chamberTitle": "Our Chamber",
+      "addressLabel": "Address",
+      "phoneLabel": "Phone",
+      "emailLabel": "Email",
+      "backToTopLabel": "Back To Top",
+      "poweredBy": "Powered by Lestow"
     },
     "pageHeads": {
       "about": {
@@ -2717,7 +2974,9 @@
       "floatImage": "/hero-advocate.webp",
       "badge": {
         "value": "25+",
-        "label": "Years of Trial Excellence"
+        "label": "Years of Trial Excellence",
+        "number": 25,
+        "suffix": "+"
       },
       "rotating": [
         "Supreme Court Litigation",
@@ -2726,7 +2985,74 @@
         "Intellectual Property Rights",
         "Insolvency & Bankruptcy (IBC)",
         "White-Collar Crime Defense"
-      ]
+      ],
+      "brandName": "Veyra Legal",
+      "brandTicker": "VEYRA LEGAL • ADVOCATES & LEGAL CONSULTANTS • VEYRA LEGAL • ADVOCATES & LEGAL CONSULTANTS •",
+      "brandPartners": [
+        {
+          "id": 1,
+          "name": "Supreme Court of India",
+          "badge": "Appellate Bench",
+          "type": "Judicial Authority"
+        },
+        {
+          "id": 2,
+          "name": "ICC International Arbitration",
+          "badge": "Tribunal",
+          "type": "Arbitration Forum"
+        },
+        {
+          "id": 3,
+          "name": "Zenith Global Technologies",
+          "badge": "Corporate Client",
+          "type": "Fortune 500"
+        },
+        {
+          "id": 4,
+          "name": "National Company Law Tribunal",
+          "badge": "IBC Bench",
+          "type": "Tribunal"
+        },
+        {
+          "id": 5,
+          "name": "Apex InfraCorp",
+          "badge": "Infrastructure Client",
+          "type": "Enterprise"
+        },
+        {
+          "id": 6,
+          "name": "Competition Commission",
+          "badge": "Regulatory Authority",
+          "type": "Regulatory"
+        },
+        {
+          "id": 7,
+          "name": "Matrix Health Ventures",
+          "badge": "Healthcare Client",
+          "type": "Enterprise"
+        },
+        {
+          "id": 8,
+          "name": "High Court Appellate Bench",
+          "badge": "Constitutional Bench",
+          "type": "Judicial Authority"
+        },
+        {
+          "id": 9,
+          "name": "Indus Commercial Bank",
+          "badge": "Financial Institution",
+          "type": "Banking"
+        },
+        {
+          "id": 10,
+          "name": "Blackstone Advisory Partners",
+          "badge": "Private Equity",
+          "type": "Institutional"
+        }
+      ],
+      "advocatesPrefix": "Advocates in",
+      "circleText": "Litigation • Corporate • Arbitration • Counsel • ",
+      "circleMonogram": "VL"
     },
     "marquee": [
       "Supreme Court of India",
@@ -2785,7 +3111,12 @@
           "title": "Our Vision",
           "text": "To stand as the most authoritative and trusted law firm, setting the standard for courtroom excellence and client-first advocacy."
         }
-      ]
+      ],
+      "badge": {
+        "value": 25,
+        "suffix": "+",
+        "label": "Years Jurisprudence"
+      }
     },
     "services": {
       "eyebrow": "Our Practice Areas",
@@ -2827,7 +3158,8 @@
           "text": "High-value property title diligence, RERA litigation, project structuring, construction dispute claims, and FDI regulatory approvals.",
           "image": "/practice-real-estate.webp"
         }
-      ]
+      ],
+      "ctaLabel": "Explore practice area"
     },
     "process": {
       "eyebrow": "Our Legal Methodology",
@@ -3140,7 +3472,8 @@
           "text": "Their corporate legal team drafted our cross-border agreements and steered our Series B funding through complex FDI regulations with impeccable precision.",
           "image": "/client-rajesh.webp"
         }
-      ]
+      ],
+      "bgImage": "/portfolio-books.webp"
     },
     "blog": {
       "eyebrow": "Legal Insights",
@@ -3257,7 +3590,10 @@
           "a": "Yes. Our emergency litigation team is equipped for expedited petition drafting and same-day mentioning before vacation and regular benches for urgent protective orders."
         }
       ],
-      "image": "/banner-lady-justice.webp"
+      "image": "/banner-lady-justice.webp",
+      "cardSubtitle": "Confidential Legal Advisory",
+      "cardTitle": "Have Specific Case Questions?",
+      "cardDescription": "Our Senior Advocates evaluate case briefs under strict privilege."
     },
     "cta": {
       "title": "Formidable Advocacy &\nCorporate Counsel",
@@ -3624,13 +3960,38 @@
         "Insolvency & Bankruptcy (IBC)",
         "Real Estate & Infrastructure"
       ],
-      "image": "/consultation-chambers.webp"
+      "image": "/consultation-chambers.webp",
+      "cardBadge": "In-Person & Virtual Consultations",
+      "cardTitle": "Chambers at Supreme Court & High Court Bar",
+      "hotlineLabel": "Direct Chambers Hotline",
+      "formTitle": "Schedule Consultation",
+      "formSubtitle": "All communications are strictly protected under attorney-client privilege.",
+      "nameLabel": "Full Name *",
+      "namePlaceholder": "Authorized Signatory / Full Name",
+      "phoneLabel": "Phone Number *",
+      "phonePlaceholder": "+1 (212) 555-0198",
+      "emailLabel": "Official Email *",
+      "emailPlaceholder": "counsel@entity.com",
+      "serviceLabel": "Practice Domain *",
+      "servicePlaceholder": "Select Practice Domain",
+      "orgLabel": "Organization / Corporate Entity",
+      "orgPlaceholder": "Company Name (Optional)",
+      "submitText": "Confirm Consultation Brief"
     },
     "thanks": {
       "title": "Consultation Request Received",
       "text": "Your matter brief has been securely routed to our senior counsel chambers. We will contact you within 24 working hours under complete legal confidentiality.",
       "button": "Return To Home",
-      "href": "/"
+      "href": "/",
+      "badge": "Brief received",
+      "typewriterPrefix": "Empowering Clients With",
+      "rotating": [
+        "Supreme Court Advocates",
+        "Corporate Counsel",
+        "Litigation Strategists",
+        "Arbitration Counsel"
+      ],
+      "subtitle": "Uncompromising Legal Advocacy & Strategic Defense"
     },
     "nextSteps": [
       {
@@ -3720,6 +4081,99 @@
       "image": "/taraju-scales.webp",
       "quote": "Justice in the life and conduct of the State is possible only as first it resides in the hearts of the citizens.",
       "by": "Plato — Legal Jurisprudence"
+    },
+    "fonts": {
+      "heading": {
+        "name": "Fraunces",
+        "family": "Fraunces",
+        "fallback": "Georgia, serif",
+        "fontFamily": "'Fraunces', Georgia, serif",
+        "variable": "--font-title",
+        "weights": [
+          "300",
+          "400",
+          "500",
+          "600",
+          "700",
+          "800",
+          "900"
+        ],
+        "description": "Used for all headings (h1, h2, h3, h4) across the website"
+      },
+      "title": {
+        "name": "Fraunces",
+        "family": "Fraunces",
+        "fallback": "Georgia, serif",
+        "fontFamily": "'Fraunces', Georgia, serif",
+        "variable": "--font-title",
+        "weights": [
+          "300",
+          "400",
+          "500",
+          "600",
+          "700",
+          "800",
+          "900"
+        ],
+        "description": "Used for hero words, titles, badges, and numerical counters"
+      },
+      "body": {
+        "name": "Manrope",
+        "family": "Manrope",
+        "fallback": "system-ui, sans-serif",
+        "fontFamily": "'Manrope', system-ui, sans-serif",
+        "variable": "--font-body",
+        "weights": [
+          "200",
+          "300",
+          "400",
+          "500",
+          "600",
+          "700",
+          "800"
+        ],
+        "description": "Used for body copy, paragraphs, buttons, tags, and navigation"
+      },
+      "googleFonts": [
+        {
+          "family": "Fraunces",
+          "spec": "ital,opsz,wght@0,9..144,300..900;1,9..144,300..900"
+        },
+        {
+          "family": "Manrope",
+          "spec": "wght@200..800"
+        }
+      ],
+      "link": "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Manrope:wght@200..800&display=swap",
+      "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Manrope:wght@200..800&display=swap"
+    },
+    "contact": {
+      "eyebrow": "Contact Chambers",
+      "title": "Confidential\nConsultation",
+      "text": "Facing high-stakes commercial litigation, regulatory scrutiny, or complex corporate transactions? Reach out directly and our Senior Advocates will review your brief.",
+      "formTitle": "Send Us A Message",
+      "formSubtitle": "All inquiries are reviewed under strict attorney-client privilege.",
+      "items": [
+        {
+          "label": "Call Us",
+          "type": "phone"
+        },
+        {
+          "label": "Email Us",
+          "type": "email"
+        },
+        {
+          "label": "Chambers Location",
+          "type": "address"
+        }
+      ],
+      "namePlaceholder": "Full Name",
+      "phonePlaceholder": "Phone Number",
+      "emailPlaceholder": "Email Address",
+      "subjectPlaceholder": "Matter Subject (e.g. Litigation, Corporate Advisory)",
+      "messagePlaceholder": "Brief description of the matter...",
+      "submitText": "Send Message",
+      "openInMaps": "Open in Maps"
     }
   }
 }

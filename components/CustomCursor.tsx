@@ -13,8 +13,12 @@ export default function CustomCursor() {
   const sy = useSpring(y, { stiffness: 700, damping: 45, mass: 0.25 });
 
   useEffect(() => {
+    // Only enable cursor on devices with fine pointer (mouse/trackpad) and desktop screens
+    if (typeof window === "undefined") return;
+    const isFinePointer = window.matchMedia("(pointer: fine) and (min-width: 768px)");
+    if (!isFinePointer.matches) return;
+
     setMounted(true);
-    let touchTimer: NodeJS.Timeout;
 
     const updatePosition = (clientX: number, clientY: number, target: EventTarget | null) => {
       x.set(clientX);
@@ -26,34 +30,12 @@ export default function CustomCursor() {
       setBig(isInteractive);
     };
 
-    // Pointer & Mouse move handles mouse, pen, and touch emulation
     const handlePointerMove = (e: PointerEvent) => {
       updatePosition(e.clientX, e.clientY, e.target);
     };
 
     const handleMouseMove = (e: MouseEvent) => {
       updatePosition(e.clientX, e.clientY, e.target);
-    };
-
-    // Touch events for mobile/small screen devices
-    const handleTouchStart = (e: TouchEvent) => {
-      if (e.touches && e.touches[0]) {
-        clearTimeout(touchTimer);
-        updatePosition(e.touches[0].clientX, e.touches[0].clientY, e.target);
-      }
-    };
-
-    const handleTouchMove = (e: TouchEvent) => {
-      if (e.touches && e.touches[0]) {
-        clearTimeout(touchTimer);
-        updatePosition(e.touches[0].clientX, e.touches[0].clientY, e.target);
-      }
-    };
-
-    const handleTouchEnd = () => {
-      touchTimer = setTimeout(() => {
-        setVisible(false);
-      }, 600);
     };
 
     const handleMouseLeave = () => {
@@ -66,19 +48,12 @@ export default function CustomCursor() {
 
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
-    window.addEventListener("touchstart", handleTouchStart, { passive: true });
-    window.addEventListener("touchmove", handleTouchMove, { passive: true });
-    window.addEventListener("touchend", handleTouchEnd, { passive: true });
     document.addEventListener("mouseleave", handleMouseLeave);
     document.addEventListener("mouseenter", handleMouseEnter);
 
     return () => {
-      clearTimeout(touchTimer);
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("touchstart", handleTouchStart);
-      window.removeEventListener("touchmove", handleTouchMove);
-      window.removeEventListener("touchend", handleTouchEnd);
       document.removeEventListener("mouseleave", handleMouseLeave);
       document.removeEventListener("mouseenter", handleMouseEnter);
     };
@@ -94,7 +69,7 @@ export default function CustomCursor() {
         translateX: "-50%",
         translateY: "-50%",
       }}
-      className="pointer-events-none fixed left-0 top-0 z-[9999]"
+      className="pointer-events-none fixed left-0 top-0 z-[9999] hidden md:block"
       animate={{ opacity: visible ? 1 : 0 }}
       transition={{ duration: 0.2 }}
     >
@@ -104,7 +79,7 @@ export default function CustomCursor() {
           opacity: big ? 0.75 : 1,
         }}
         transition={{ type: "spring", stiffness: 350, damping: 25 }}
-        className="h-2.5 w-2.5 rounded-full bg-gold-400 shadow-[0_0_0_1.5px_#12060c,0_0_0_3px_rgba(255,255,255,0.9)]"
+        className="h-2.5 w-2.5 rounded-full bg-[#d9b36c] shadow-[0_0_0_1.5px_#12060c,0_0_0_3px_rgba(255,255,255,0.9)]"
       />
     </motion.div>
   );

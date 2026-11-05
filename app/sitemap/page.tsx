@@ -16,10 +16,10 @@ export default function Page() {
     <LegalPage title="Sitemap">
       {groups.map((g) => (
         <div key={g.title}>
-          <h2 className="font-title text-xl font-semibold text-forest-900">{g.title}</h2>
+          <h2 className="font-[family-name:var(--font-title)] text-xl font-semibold text-[#1e0a14]">{g.title}</h2>
           <ul className="mt-3 space-y-2">
             {g.items.map((i) => (
-              <li key={i.href}><Link href={i.href} className="hover:text-gold-600">{i.label}</Link></li>
+              <li key={i.href}><Link href={i.href} className="hover:text-[#8f6a2a]">{i.label}</Link></li>
             ))}
           </ul>
         </div>

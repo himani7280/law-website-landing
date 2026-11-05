@@ -3,8 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Check, Phone, Mail, ArrowLeft } from "lucide-react";
-import { thanks, site } from "@/data/data";
-import { fadeUp, stagger, ease } from "@/lib/variants";
+import { thanks, site, fadeUp, stagger, ease } from "@/data/data";
 import Typewriter from "./ui/Typewriter";
 
 /* Balance scale — drawn as SVG, beam sways gently, pans follow the beam ends */
@@ -59,14 +58,14 @@ export default function ThankYou() {
   }, []);
 
   return (
-    <section className="relative min-h-screen overflow-hidden bg-navy-950 px-5 pb-20 pt-32 sm:px-8 lg:px-12">
+    <section className="relative min-h-screen overflow-hidden bg-[#12060c] px-5 pb-20 pt-32 sm:px-8 lg:px-12">
       {/* backdrop */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_45%,#3b1527_0%,#1e0a14_45%,#12060c_80%)]" />
       <div className="pointer-events-none absolute inset-0 opacity-[0.35] [background-image:repeating-linear-gradient(115deg,transparent_0_70px,rgba(185,138,62,.05)_70px_71px)]" />
       {/* gold corner lines (top-left / bottom-right) */}
-      <motion.span initial={{ x: -80, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 1.2, ease }} className="pointer-events-none absolute -left-10 top-16 h-px w-72 -rotate-45 bg-gradient-to-r from-transparent via-gold-400 to-transparent" />
-      <motion.span initial={{ x: -80, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 1.2, delay: 0.2, ease }} className="pointer-events-none absolute -left-16 top-28 h-px w-56 -rotate-45 bg-gradient-to-r from-transparent via-gold-500/60 to-transparent" />
-      <motion.span initial={{ x: 80, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 1.2, ease }} className="pointer-events-none absolute -right-10 bottom-16 h-px w-72 -rotate-45 bg-gradient-to-r from-transparent via-gold-400 to-transparent" />
+      <motion.span initial={{ x: -80, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 1.2, ease }} className="pointer-events-none absolute -left-10 top-16 h-px w-72 -rotate-45 bg-gradient-to-r from-transparent via-[#d9b36c] to-transparent" />
+      <motion.span initial={{ x: -80, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 1.2, delay: 0.2, ease }} className="pointer-events-none absolute -left-16 top-28 h-px w-56 -rotate-45 bg-gradient-to-r from-transparent via-[#b98a3e]/60 to-transparent" />
+      <motion.span initial={{ x: 80, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 1.2, ease }} className="pointer-events-none absolute -right-10 bottom-16 h-px w-72 -rotate-45 bg-gradient-to-r from-transparent via-[#d9b36c] to-transparent" />
 
       {/* rising gold dust */}
       {[...Array(18)].map((_, i) => (
@@ -75,7 +74,7 @@ export default function ThankYou() {
           animate={{ y: [0, -520], opacity: [0, 0.8, 0] }}
           transition={{ duration: 8 + (i % 6) * 1.5, repeat: Infinity, delay: i * 0.55, ease: "linear" }}
           style={{ left: `${(i * 37 + 8) % 100}%`, bottom: `${(i * 13) % 30}%`, width: 2 + (i % 3), height: 2 + (i % 3) }}
-          className="pointer-events-none absolute rounded-full bg-gold-300"
+          className="pointer-events-none absolute rounded-full bg-[#f1dcae]"
         />
       ))}
 
@@ -83,42 +82,42 @@ export default function ThankYou() {
         {/* left: content */}
         <motion.div variants={stagger(0.13, 0.1)} initial="hidden" animate="show" className="order-2 lg:order-1">
           <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-3">
-            <span className="relative grid h-9 w-9 place-items-center rounded-full border border-gold-400/70 bg-gold-400/10 text-gold-400">
-              <motion.span aria-hidden animate={{ scale: [1, 2.2], opacity: [0.6, 0] }} transition={{ duration: 2, repeat: Infinity, ease: "easeOut" }} className="absolute inset-0 rounded-full border border-gold-400" />
+            <span className="relative grid h-9 w-9 place-items-center rounded-full border border-[#d9b36c]/70 bg-[#d9b36c]/10 text-[#d9b36c]">
+              <motion.span aria-hidden animate={{ scale: [1, 2.2], opacity: [0.6, 0] }} transition={{ duration: 2, repeat: Infinity, ease: "easeOut" }} className="absolute inset-0 rounded-full border border-[#d9b36c]" />
               <motion.span initial={{ scale: 0, rotate: -90 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 220, damping: 12, delay: 0.3 }}><Check size={18} strokeWidth={3} /></motion.span>
             </span>
-            <span className="eyebrow">Brief received</span>
+            <span className="inline-flex items-center gap-2.5 sm:gap-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] sm:tracking-[0.25em] text-[#b98a3e] whitespace-nowrap max-w-full before:content-[''] before:h-px before:w-6 sm:before:w-10 before:bg-[#b98a3e] before:shrink-0">{(thanks as any).badge || "Brief received"}</span>
             {ref && <span className="rounded-full border border-white/10 px-3 py-1 text-[11px] tracking-widest text-white/50">REF · {ref}</span>}
           </motion.div>
 
-          <motion.h1 variants={fadeUp} className="mt-6 font-title text-6xl font-semibold leading-[1.02] text-[#f8f1e7] sm:text-7xl lg:text-8xl">
+          <motion.h1 variants={fadeUp} className="mt-6 font-[family-name:var(--font-title)] text-6xl font-semibold leading-[1.02] text-[#f8f1e7] sm:text-7xl lg:text-8xl">
             {"Thank".split("").map((c, k) => (
               <motion.span key={k} initial={{ opacity: 0, y: 40, scale: 1.4 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ delay: 0.3 + k * 0.08, duration: 0.7, ease }} className="inline-block">{c}</motion.span>
             ))}{" "}
             {"You".split("").map((c, k) => (
-              <motion.span key={k} initial={{ opacity: 0, y: 40, scale: 1.4 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ delay: 0.8 + k * 0.1, duration: 0.7, ease }} className="shimmer-text inline-block">{c}</motion.span>
+              <motion.span key={k} initial={{ opacity: 0, y: 40, scale: 1.4 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ delay: 0.8 + k * 0.1, duration: 0.7, ease }} className="bg-[linear-gradient(100deg,#b98a3e_20%,#fff3cf_45%,#d9b36c_55%,#b98a3e_80%)] bg-[length:220%_100%] bg-clip-text text-transparent animate-shimmerText inline-block">{c}</motion.span>
             ))}
           </motion.h1>
 
-          <motion.p variants={fadeUp} className="mt-5 font-title text-2xl font-light text-white/80 sm:text-3xl">
-            Empowering Clients With <Typewriter words={["Supreme Court Advocates", "Corporate Counsel", "Litigation Strategists", "Arbitration Counsel"]} className="text-gold-300" />
+          <motion.p variants={fadeUp} className="mt-5 font-[family-name:var(--font-title)] text-2xl font-light text-white/80 sm:text-3xl">
+            {(thanks as any).typewriterPrefix || "Empowering Clients With"} <Typewriter words={(thanks as any).rotating || ["Supreme Court Advocates", "Corporate Counsel", "Litigation Strategists", "Arbitration Counsel"]} className="text-[#f1dcae]" />
           </motion.p>
 
           <motion.div variants={fadeUp} className="mt-6 flex items-center gap-4">
-            <span className="h-[2px] w-14 bg-gold-400" />
-            <p className="text-[11px] font-medium uppercase tracking-[0.32em] text-gold-300/90 sm:text-xs">Uncompromising Legal Advocacy &amp; Strategic Defense</p>
+            <span className="h-[2px] w-14 bg-[#d9b36c]" />
+            <p className="text-[11px] font-medium uppercase tracking-[0.32em] text-[#f1dcae]/90 sm:text-xs">{(thanks as any).subtitle || "Uncompromising Legal Advocacy & Strategic Defense"}</p>
           </motion.div>
 
           <motion.div variants={fadeUp} className="mt-10 flex flex-wrap items-center gap-3">
-            <Link href={thanks.href} className="btn-gold"><ArrowLeft size={16} />{thanks.button}</Link>
-            <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="btn-ghost"><Phone size={15} />{site.phone}</a>
-            <a href={`mailto:${site.email}`} className="hidden items-center gap-2 text-sm text-white/55 transition hover:text-gold-300 sm:inline-flex"><Mail size={15} />{site.email}</a>
+            <Link href={thanks.href} className="relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-[#b98a3e] via-[#d9b36c] to-[#b98a3e] bg-[length:200%_100%] px-5 sm:px-7 py-3 sm:py-3.5 text-xs sm:text-sm font-semibold text-[#12060c] shadow-lg shadow-[#b98a3e]/30 transition-transform duration-300 hover:scale-[1.04] hover:animate-shine"><ArrowLeft size={16} />{thanks.button}</Link>
+            <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-7 py-3.5 text-sm font-semibold text-white transition hover:border-[#d9b36c] hover:text-[#f1dcae]"><Phone size={15} />{site.phone}</a>
+            <a href={`mailto:${site.email}`} className="hidden items-center gap-2 text-sm text-white/55 transition hover:text-[#f1dcae] sm:inline-flex"><Mail size={15} />{site.email}</a>
           </motion.div>
         </motion.div>
 
         {/* right: scale */}
         <motion.div initial={{ opacity: 0, scale: 0.9, y: 30 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 1.2, ease, delay: 0.2 }} className="relative order-1 mx-auto h-[300px] w-full max-w-[360px] sm:h-[420px] lg:order-2 lg:h-[560px] lg:max-w-none">
-          <div className="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold-500/20 blur-[100px]" />
+          <div className="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#b98a3e]/20 blur-[100px]" />
           <Scale />
         </motion.div>
       </div>

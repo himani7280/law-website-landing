@@ -1,6 +1,6 @@
 "use client";
 import { motion, type Variants } from "framer-motion";
-import { fadeUp } from "@/lib/variants";
+import { fadeUp } from "@/data/data";
 
 type Props = {
   children: React.ReactNode;

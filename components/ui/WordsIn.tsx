@@ -1,6 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
-import { stagger, wordIn } from "@/lib/variants";
+import { stagger, wordIn } from "@/data/data";
 
 /* Text that appears one word at a time (blur -> sharp). */
 export default function WordsIn({ text, className, step = 0.04, delay = 0, as: Tag = "p" }: { text: string; className?: string; step?: number; delay?: number; as?: "p" | "span" | "div" }) {

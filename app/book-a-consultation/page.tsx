@@ -13,8 +13,8 @@ export default function BookConsultationPage() {
   return (
     <>
       <PageHero
-        title="Schedule Legal Consultation"
-        crumb="Book Consultation"
+        title={h.title}
+        crumb={h.crumb}
         image={h.image}
       />
       <Quote />
