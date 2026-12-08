@@ -4,10 +4,10 @@ import { team } from "@/data/data";
 import SectionHead from "./ui/SectionHead";
 
 export default function Team() {
-  const members = team.members;
+  const members = team.members.slice(0, 4);
 
   return (
-    <section id="team" className="py-10 sm:py-12 lg:pt-12 lg:pb-14 relative overflow-hidden bg-[#12060c] text-white">
+    <section id="team" className="py-8 sm:py-12 lg:py-16 relative overflow-hidden bg-[#12060c] text-white">
       {/* Background ambient lighting */}
       <div className="pointer-events-none absolute -left-40 top-1/4 h-[500px] w-[500px] rounded-full bg-[#b98a3e]/10 blur-[140px]" />
       <div className="pointer-events-none absolute -right-40 bottom-1/4 h-[500px] w-[500px] rounded-full bg-[#d9b36c]/10 blur-[140px]" />

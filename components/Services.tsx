@@ -1,8 +1,7 @@
 "use client";
-import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { services, slugify } from "@/data/data";
+import { services } from "@/data/data";
 import Icon from "./ui/Icon";
 import Img from "./ui/Img";
 import SectionHead from "./ui/SectionHead";
@@ -13,7 +12,7 @@ export default function Services({ limit }: { limit?: number }) {
   const items = limit ? services.items.slice(0, limit) : services.items;
 
   return (
-    <section className="py-10 sm:py-12 lg:pt-12 lg:pb-14 relative bg-[#1e0a14]">
+    <section className="py-8 sm:py-12 lg:py-16 relative bg-[#1e0a14]">
       <div className="absolute right-0 top-0 h-96 w-96 rounded-full bg-[#b98a3e]/10 blur-[120px]" />
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 relative">
         <SectionHead eyebrow={services.eyebrow} title={services.title} light center className="mb-6 sm:mb-8 max-w-2xl mx-auto text-center" />
@@ -37,10 +36,10 @@ export default function Services({ limit }: { limit?: number }) {
                 <div className="mt-10">
                   <h3 className="font-[family-name:var(--font-title)] text-3xl font-semibold sm:text-4xl text-forest-950">{s.title}</h3>
                   <p className="mt-3 max-w-md leading-relaxed text-[#1e0a14]/85 font-medium">{s.text}</p>
-                  <Link href={`/practice-areas/${slugify(s.title)}`} className="group/btn mt-7 inline-flex items-center gap-3 rounded-full bg-[#1e0a14] py-1.5 pl-6 pr-1.5 text-sm font-semibold text-white shadow-md hover:bg-forest-950 transition">
-                    {(services as any).ctaLabel || "Explore practice area"}
+                  <a href="#contact" className="group/btn mt-7 inline-flex items-center gap-3 rounded-full bg-[#1e0a14] py-1.5 pl-6 pr-1.5 text-sm font-semibold text-white shadow-md hover:bg-forest-950 transition">
+                    {(services as any).ctaLabel || "Discuss your matter"}
                     <span className="grid h-9 w-9 place-items-center rounded-full bg-[#d9b36c] text-[#12060c] transition-all duration-300 group-hover/btn:rotate-45 group-hover/btn:bg-[#f1dcae]"><ArrowUpRight size={16} /></span>
-                  </Link>
+                  </a>
                 </div>
               </div>
               <div className="relative min-h-[240px] overflow-hidden md:min-h-[340px]">

@@ -1,15 +1,14 @@
 "use client";
-import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { blog, slugify } from "@/data/data";
+import { blog } from "@/data/data";
 import Img from "./ui/Img";
 
 export default function BlogExplorer() {
-  const list = blog.posts;
+  const list = blog.posts.slice(0, 3);
 
   return (
-    <section className="py-10 sm:py-12 lg:pt-12 lg:pb-14 bg-[#f8f1e7]">
+    <section className="py-8 sm:py-12 lg:py-16 bg-[#f8f1e7]">
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6">
         <motion.div layout className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
           {list.map((p, i) => (
@@ -22,7 +21,7 @@ export default function BlogExplorer() {
               transition={{ duration: 0.5, delay: i * 0.05 }}
               className={`group ${i % 3 === 1 ? "lg:mt-12" : ""}`}
             >
-              <Link href={`/legal-insights/${slugify(p.title)}`}>
+              <div>
                 <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-[#1e0a14]/10 shadow-md transition-shadow group-hover:shadow-2xl [transform:translateZ(0)] isolate">
                   <Img
                     src={p.image}
@@ -43,7 +42,7 @@ export default function BlogExplorer() {
                 <h3 className="mt-2 text-lg sm:text-xl font-semibold leading-snug transition group-hover:text-[#8f6a2a] line-clamp-2">
                   {p.title}
                 </h3>
-              </Link>
+              </div>
             </motion.article>
           ))}
         </motion.div>

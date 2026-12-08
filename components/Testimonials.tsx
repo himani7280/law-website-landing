@@ -26,7 +26,7 @@ export default function Testimonials() {
   const t = testimonials.items[i];
 
   return (
-    <section className="py-10 sm:py-12 lg:pt-12 lg:pb-14 after:content-[''] after:absolute after:inset-0 after:pointer-events-none after:opacity-[.07] after:bg-[image:var(--grain)] relative isolate overflow-hidden bg-[#12060c] text-white">
+    <section className="py-8 sm:py-12 lg:py-16 after:content-[''] after:absolute after:inset-0 after:pointer-events-none after:opacity-[.07] after:bg-[image:var(--grain)] relative isolate overflow-hidden bg-[#12060c] text-white">
       <Image src={bg} alt="" fill sizes="100vw" className="-z-20 object-cover" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#12060c]/95 via-[#12060c]/85 to-[#12060c]/95" />
       <div className="absolute left-1/2 top-0 -z-10 h-80 w-80 -translate-x-1/2 rounded-full bg-[#b98a3e]/20 blur-[110px]" />

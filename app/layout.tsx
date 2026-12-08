@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { fonts, site } from "@/data/data";
-import ScrollProgress from "@/components/ScrollProgress";
 import CustomCursor from "@/components/CustomCursor";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -39,7 +38,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="stylesheet" href={fonts.googleFontsHref || fonts.googleFontsUrl} />
       </head>
       <body className={bodyClass}>
-        <ScrollProgress />
         <CustomCursor />
         <Navbar />
         <main>{children}</main>

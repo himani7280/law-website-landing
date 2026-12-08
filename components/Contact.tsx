@@ -1,8 +1,7 @@
 "use client";
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Mail, MapPin, Phone, Send } from "lucide-react";
+import { Mail, MapPin, Phone, Send, X } from "lucide-react";
 import { contact, site, fadeLeft, fadeRight, fadeUp, stagger } from "@/data/data";
 import Reveal from "./ui/Reveal";
 import SectionHead from "./ui/SectionHead";
@@ -11,27 +10,28 @@ const field =
   "w-full rounded-xl border border-[#1e0a14]/15 bg-white px-4 py-3.5 text-sm outline-none transition focus:border-[#b98a3e] focus:ring-2 focus:ring-[#d9b36c]/30";
 
 export default function Contact() {
-  const router = useRouter();
-  useEffect(() => { router.prefetch("/thank-you"); }, [router]);
   const [busy, setBusy] = useState(false);
+  const [sent, setSent] = useState(false);
 
   const submit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
     setBusy(true);
-    router.push("/thank-you");
     setTimeout(() => {
-      window.location.href = "/thank-you";
-    }, 250);
+      form.reset();
+      setBusy(false);
+      setSent(true);
+    }, 400);
   };
 
   const contactItems = [
     { Icon: Phone, label: (contact as any).items?.[0]?.label || "Call Us", value: site.phone, href: `tel:${site.phone.replace(/\s/g, "")}` },
     { Icon: Mail, label: (contact as any).items?.[1]?.label || "Email Us", value: site.email, href: `mailto:${site.email}` },
-    { Icon: MapPin, label: (contact as any).items?.[2]?.label || "Chambers Location", value: site.address, href: "#map" },
+    { Icon: MapPin, label: (contact as any).items?.[2]?.label || "Chambers Location", value: site.address, href: `https://maps.google.com/?q=${encodeURIComponent(site.address)}` },
   ];
 
   return (
-    <section className="py-10 sm:py-12 lg:pt-12 lg:pb-14 bg-[#f8f1e7]">
+    <section className="py-8 sm:py-12 lg:py-16 bg-[#f8f1e7]">
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6">
         <div className="grid items-stretch gap-10 lg:grid-cols-2">
           <Reveal variants={fadeLeft} className="h-full">
@@ -77,48 +77,24 @@ export default function Contact() {
               <input required type="email" name="email" placeholder={(contact as any).emailPlaceholder || "Email Address"} className={field} />
               <input name="subject" placeholder={(contact as any).subjectPlaceholder || "Matter Subject (e.g. Litigation, Corporate Advisory)"} className={field} />
               <textarea required name="message" rows={4} placeholder={(contact as any).messagePlaceholder || "Brief description of the matter..."} className={field} />
-              <button type="submit" disabled={busy} className="relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-[#b98a3e] via-[#d9b36c] to-[#b98a3e] bg-[length:200%_100%] px-8 py-3 sm:py-3.5 text-xs sm:text-sm font-semibold text-[#12060c] shadow-lg shadow-[#b98a3e]/30 transition-transform duration-300 hover:scale-[1.04] hover:animate-shine w-fit disabled:opacity-70 mt-2">
+              {sent && (
+                <div role="status" className="relative rounded-xl border border-[#b98a3e]/40 bg-[#f8f1e7] py-3 pl-4 pr-11 text-sm font-medium text-[#1e0a14]">
+                  Thank you! Your message has been received. Our chambers will contact you within 24 working hours.
+                  <button
+                    type="button"
+                    aria-label="Close message"
+                    onClick={() => setSent(false)}
+                    className="absolute right-2 top-2 grid h-7 w-7 place-items-center rounded-full text-[#1e0a14]/70 transition hover:bg-[#1e0a14] hover:text-[#d9b36c]"
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+              )}
+              <motion.button type="submit" disabled={busy} whileHover={{ backgroundPosition: ["-200% 0%", "200% 0%"], transition: { duration: 4, ease: "linear", repeat: Infinity } }} className="relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-[#b98a3e] via-[#d9b36c] to-[#b98a3e] bg-[length:200%_100%] px-8 py-3 sm:py-3.5 text-xs sm:text-sm font-semibold text-[#12060c] shadow-lg shadow-[#b98a3e]/30 transition-transform duration-300 hover:scale-[1.04] w-fit disabled:opacity-70 mt-2">
                 {busy ? "Sending..." : ((contact as any).submitText || "Send Confidential Message")} <Send size={16} />
-              </button>
+              </motion.button>
             </form>
           </Reveal>
-        </div>
-
-        {/* Map section */}
-        <div id="map" className="mt-16 overflow-hidden rounded-3xl border-2 border-[#d9b36c]/40 bg-[#12060c] shadow-2xl">
-          {/* Map header */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#d9b36c]/20 bg-[#1e0a14] px-4 sm:px-6 py-4 text-white">
-            <div className="flex items-center gap-3 min-w-0">
-              <span className="shrink-0 flex items-center justify-center h-9 w-9 sm:h-10 sm:w-10 aspect-square rounded-full bg-[#d9b36c] text-[#12060c] shadow-md">
-                <MapPin size={18} className="shrink-0" />
-              </span>
-              <div className="min-w-0">
-                <p className="font-[family-name:var(--font-title)] text-base font-bold text-[#f1dcae] truncate">{site.name} Chambers</p>
-                <p className="text-xs text-white/70 truncate">{site.address}</p>
-              </div>
-            </div>
-            <a
-              href={`https://maps.google.com/?q=${encodeURIComponent(site.address)}`}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#d9b36c]/50 bg-[#d9b36c]/10 px-4 py-1.5 text-xs font-semibold text-[#f1dcae] transition hover:bg-[#d9b36c] hover:text-[#12060c] shrink-0"
-            >
-              {(contact as any).openInMaps || "Open in Maps"} <ArrowUpRight size={14} />
-            </a>
-          </div>
-
-          {/* Map embed */}
-          <div className="relative h-[360px] w-full overflow-hidden bg-[#12060c]">
-            <iframe
-              title={`${site.name} Office`}
-              src={`https://maps.google.com/maps?q=${encodeURIComponent(site.address)}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
-              className="h-full w-full border-0 transition duration-700"
-              style={{
-                filter: "invert(92%) hue-rotate(180deg) brightness(85%) contrast(125%) saturate(160%) sepia(35%)",
-              }}
-              loading="lazy"
-            />
-          </div>
         </div>
       </div>
     </section>

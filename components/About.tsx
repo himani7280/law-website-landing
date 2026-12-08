@@ -10,7 +10,7 @@ import SectionHead from "./ui/SectionHead";
 
 export default function About() {
   return (
-    <section className="py-10 sm:py-12 lg:pt-12 lg:pb-14 overflow-hidden bg-[#f8f1e7]">
+    <section className="py-8 sm:py-12 lg:py-16 overflow-hidden bg-[#f8f1e7]">
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 grid items-center gap-10 sm:gap-12 lg:gap-16 lg:grid-cols-2">
         {/* Chambers credentials */}
         <Reveal variants={fadeLeft} className="relative w-full max-w-[340px] xs:max-w-md sm:max-w-lg lg:max-w-none mx-auto mb-8 sm:mb-10 lg:mb-0">

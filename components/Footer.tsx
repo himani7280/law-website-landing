@@ -1,8 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowUp, ChevronRight, Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Youtube } from "lucide-react";
+import { ChevronRight, Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Youtube } from "lucide-react";
 import { footer, site } from "@/data/data";
 
 const socialIcons: Record<string, typeof Facebook> = {
@@ -14,10 +13,6 @@ const socialIcons: Record<string, typeof Facebook> = {
 
 export default function Footer() {
   const tel = `tel:${site.phone.replace(/[^\d+]/g, "")}`;
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
 
   return (
     <footer className="relative isolate overflow-hidden bg-[#12060c] text-white">
@@ -141,38 +136,12 @@ export default function Footer() {
 
       {/* Bottom bar */}
       <div className="relative border-t border-white/10 bg-black/40">
-        <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 flex flex-col items-center justify-between gap-3 py-2.5 sm:flex-row">
+        <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 flex flex-col items-center justify-center gap-3 py-2.5">
           <p className="text-xs text-white/60 text-center sm:text-left">
-            © {new Date().getFullYear()} {site.name} Advocates &amp; Legal Consultants. All Rights Reserved. <span className="text-white/30">|</span> {(footer as any).poweredBy || "Powered by Lestow"}
+            Copyright © {new Date().getFullYear()} {site.name} Advocates &amp; Legal Consultants. All Rights Reserved. <span className="text-white/30">|</span> <a href="https://lestow.com" target="_blank" rel="noopener noreferrer" className="transition hover:text-[#f1dcae]">{(footer as any).poweredBy || "Powered by Lestow"}</a>
           </p>
-
-          {/* Scroll top */}
-          <button
-            onClick={scrollToTop}
-            aria-label="Back to top"
-            className="group inline-flex items-center gap-2 rounded-full border border-[#d9b36c]/40 bg-white/5 px-4 py-2 text-xs font-semibold text-[#f1dcae] backdrop-blur-md transition-all duration-300 hover:border-[#d9b36c] hover:bg-[#d9b36c] hover:text-[#12060c] hover:shadow-lg hover:shadow-[#d9b36c]/20"
-          >
-            <span>{(footer as any).backToTopLabel || "Back To Top"}</span>
-            <span className="grid h-5 w-5 place-items-center rounded-full bg-[#d9b36c] text-[#12060c] transition-transform group-hover:-translate-y-0.5 group-hover:bg-[#12060c] group-hover:text-[#f1dcae]">
-              <ArrowUp size={12} strokeWidth={2.5} />
-            </span>
-          </button>
         </div>
       </div>
-
-      {/* Floating scroll to top */}
-      <motion.button
-        onClick={scrollToTop}
-        aria-label="Back to top"
-        initial={{ opacity: 0, scale: 0.8 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: false }}
-        whileHover={{ y: -4, scale: 1.08 }}
-        whileTap={{ scale: 0.95 }}
-        className="hidden md:grid fixed bottom-6 right-6 z-40 h-12 w-12 place-items-center rounded-full bg-[#d9b36c] text-[#12060c] shadow-2xl shadow-black/50 transition-colors hover:bg-[#f1dcae]"
-      >
-        <ArrowUp size={20} strokeWidth={2.5} />
-      </motion.button>
     </footer>
   );
 }

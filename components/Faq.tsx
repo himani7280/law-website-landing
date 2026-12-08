@@ -10,7 +10,7 @@ export default function Faq() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section className="py-10 sm:py-12 lg:pt-12 lg:pb-14 bg-white">
+    <section className="py-8 sm:py-12 lg:py-16 bg-white">
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 grid items-start gap-10 lg:gap-12 lg:grid-cols-12">
         {/* Left Column: Fixed at the top, perfectly static, zero layout shift or movement */}
         <div className="w-full min-w-0 lg:col-span-5 flex flex-col gap-5 sm:gap-6">

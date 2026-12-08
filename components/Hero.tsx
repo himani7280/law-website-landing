@@ -8,7 +8,7 @@ import Typewriter from "./ui/Typewriter";
 
 export default function Hero() {
   return (
-    <section id="home" className="relative overflow-hidden bg-[#1e0a14] pb-10 sm:pb-12 lg:pb-14 pt-28 sm:pt-32 lg:pt-36">
+    <section id="home" className="relative overflow-hidden bg-[#1e0a14] pb-8 sm:pb-12 lg:pb-16 pt-24 sm:pt-32 lg:pt-36">
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 relative grid items-center gap-8 lg:gap-12 lg:grid-cols-12">
         <motion.div variants={stagger(0.1, 0.2)} initial="hidden" animate="show" className="text-center lg:col-span-7 lg:text-left lg:-mt-4">
           <motion.span variants={fadeUp} className="inline-flex items-center gap-2.5 sm:gap-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] sm:tracking-[0.25em] text-[#b98a3e] whitespace-nowrap max-w-full before:content-[''] before:h-px before:w-6 sm:before:w-10 before:bg-[#b98a3e] before:shrink-0">{hero.eyebrow}</motion.span>
@@ -16,8 +16,18 @@ export default function Hero() {
           <h1 className="font-[family-name:var(--font-title)] text-[1.85rem] font-semibold sm:text-[2.5rem] lg:text-[2.85rem] xl:text-[3.25rem] tracking-tight mt-3.5 text-white leading-[1.14]">
             {hero.words.map((w, k) => (
               <span key={k} className="mr-[0.22em] inline-block overflow-hidden align-baseline pb-[0.22em] -mb-[0.22em]">
-                <motion.span variants={wordReveal} className={`inline-block leading-[1.14] pb-[0.05em] ${k === hero.words.length - 1 ? "bg-[linear-gradient(100deg,#b98a3e_20%,#fff3cf_45%,#d9b36c_55%,#b98a3e_80%)] bg-[length:220%_100%] bg-clip-text text-transparent animate-shimmerText italic" : ""}`}>
-                  {w}
+                <motion.span variants={wordReveal} className="inline-block leading-[1.14] pb-[0.05em]">
+                  {k === hero.words.length - 1 ? (
+                    <motion.span
+                      className="inline-block bg-[linear-gradient(100deg,#b98a3e_20%,#fff3cf_45%,#d9b36c_55%,#b98a3e_80%)] bg-[length:220%_100%] bg-clip-text text-transparent italic"
+                      animate={{ backgroundPosition: ["0% 0%", "-220% 0%"] }}
+                      transition={{ duration: 4.5, ease: "linear", repeat: Infinity }}
+                    >
+                      {w}
+                    </motion.span>
+                  ) : (
+                    w
+                  )}
                 </motion.span>
               </span>
             ))}
