@@ -40,7 +40,7 @@ export default function Contact() {
                 eyebrow={(contact as any).eyebrow || "Contact Chambers"}
                 title={(contact as any).title || "Confidential\nConsultation"}
                 text={(contact as any).text || "Facing high-stakes commercial litigation, regulatory scrutiny, or complex corporate transactions? Reach out directly and our Senior Advocates will review your brief."}
-                className="mb-6 sm:mb-8"
+                className="mb-6 sm:mb-8 max-sm:[&_h2]:whitespace-nowrap max-sm:[&_h2]:text-[1.3rem] max-sm:[&_h2>span]:inline"
               />
               <motion.div variants={stagger(0.1)} initial="hidden" whileInView="show" viewport={{ once: true }} className="grid gap-3.5 sm:grid-cols-1">
                 {contactItems.map(({ Icon, label, value, href }) => (

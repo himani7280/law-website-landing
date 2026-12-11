@@ -6,7 +6,6 @@ import Services from "@/components/Services";
 import Team from "@/components/Team";
 import Portfolio from "@/components/Portfolio";
 import Testimonials from "@/components/Testimonials";
-import BlogExplorer from "@/components/BlogExplorer";
 import Faq from "@/components/Faq";
 import Contact from "@/components/Contact";
 
@@ -31,9 +30,6 @@ export default function LandingPage() {
       </div>
       <div id="testimonials" className="scroll-mt-24">
         <Testimonials />
-      </div>
-      <div id="insights" className="scroll-mt-24">
-        <BlogExplorer />
       </div>
       <div id="faq" className="scroll-mt-24">
         <Faq />

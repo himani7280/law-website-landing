@@ -44,11 +44,6 @@ export default function Team() {
                 {/* Frame border overlay */}
                 <div className={`pointer-events-none absolute inset-0 z-30 border border-[#d9b36c]/30 transition-colors duration-500 group-hover:border-[#d9b36c] ${roundClass}`} />
 
-                {/* Top Experience Pill - Centered at dome apex so arch curve never cuts or clips it */}
-                <span className="absolute top-4 sm:top-4.5 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap rounded-full bg-[#12060c]/85 backdrop-blur-md px-3 sm:px-3.5 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-semibold text-[#f1dcae] border border-[#d9b36c]/35 shadow-lg transition-transform duration-300 group-hover:scale-105 pointer-events-none">
-                  {m.experience}
-                </span>
-
                 {/* Text details: Visible by default on mobile/responsive, reveals on hover on desktop */}
                 <div
                   className={`absolute z-20 text-white opacity-100 translate-y-0 lg:opacity-0 lg:translate-y-2 lg:group-hover:opacity-100 lg:group-hover:translate-y-0 transition-all duration-300 pointer-events-none ${

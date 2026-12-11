@@ -11,7 +11,7 @@ const flipIn = {
 
 export default function Process() {
   return (
-    <section className="py-8 sm:py-12 lg:py-16 bg-[#f8f1e7]">
+    <section className="pt-0 pb-8 sm:pb-12 lg:pb-16 bg-[#f8f1e7]">
       <div className="mx-auto w-full max-w-7xl px-3 sm:px-6">
         <SectionHead eyebrow={process.eyebrow} title={process.title} center />
         <motion.div

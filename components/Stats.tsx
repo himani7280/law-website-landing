@@ -18,7 +18,7 @@ export default function Stats() {
             <p className="font-[family-name:var(--font-title)] text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#1e0a14]">
               <Counter to={s.value} suffix={s.suffix} />
             </p>
-            <p className="mt-1 text-[10px] sm:text-sm font-medium uppercase tracking-wider text-[#2a0f1c]/70 leading-tight">{s.label}</p>
+            <p className="mt-1 min-h-[2.5em] text-[10px] sm:text-sm font-medium uppercase tracking-wider text-[#2a0f1c]/70 leading-tight">{(() => { const w = s.label.split(" "); const k = Math.ceil(w.length / 2); return <><span className="block">{w.slice(0, k).join(" ")}</span><span className="block">{w.slice(k).join(" ")}</span></>; })()}</p>
           </motion.div>
         ))}
       </motion.div>

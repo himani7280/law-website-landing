@@ -138,7 +138,7 @@ export default function Footer() {
       <div className="relative border-t border-white/10 bg-black/40">
         <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 flex flex-col items-center justify-center gap-3 py-2.5">
           <p className="text-xs text-white/60 text-center sm:text-left">
-            Copyright © {new Date().getFullYear()} {site.name} Advocates &amp; Legal Consultants. All Rights Reserved. <span className="text-white/30">|</span> <a href="https://lestow.com" target="_blank" rel="noopener noreferrer" className="transition hover:text-[#f1dcae]">{(footer as any).poweredBy || "Powered by Lestow"}</a>
+            Copyright © {new Date().getFullYear()} {site.name} Advocates &amp; Legal Consultants. All Rights Reserved. <span className="text-white/30">|</span> <a href="https://lestow.com" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#d9b36c] underline underline-offset-2 transition hover:text-[#f1dcae]">{(footer as any).poweredBy || "Powered by Lestow"}</a>
           </p>
         </div>
       </div>

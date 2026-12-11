@@ -1,7 +1,6 @@
 "use client";
 import { useRef } from "react";
 import { motion, useAnimationFrame, useMotionValue } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
 import { portfolio } from "@/data/data";
 import Img from "./ui/Img";
 import SectionHead from "./ui/SectionHead";
@@ -47,7 +46,6 @@ export default function Portfolio() {
                 <Img src={p.image} alt={p.title} sizes="340px" className="transition-transform duration-[1400ms] group-hover/card:scale-110" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#12060c]/80 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover/card:opacity-100" />
                 <span className="absolute left-4 top-4 rounded-full bg-[#f8f1e7] px-3 py-1 text-xs font-semibold text-[#1e0a14] shadow-sm">{p.cat}</span>
-                <span className="absolute right-4 top-4 grid h-11 w-11 -translate-y-2 place-items-center rounded-full bg-[#d9b36c] text-[#12060c] opacity-0 transition-all duration-500 group-hover/card:translate-y-0 group-hover/card:opacity-100 hover:bg-[#12060c] hover:text-[#d9b36c]"><ArrowUpRight size={18} /></span>
                 <p className="absolute bottom-4 left-5 translate-y-3 font-semibold text-[#f1dcae] opacity-0 transition-all duration-500 group-hover/card:translate-y-0 group-hover/card:opacity-100">{p.result}</p>
               </div>
               <h3 className="mt-4 text-xl font-semibold leading-snug text-forest-950">{p.title}</h3>

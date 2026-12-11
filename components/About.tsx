@@ -10,11 +10,11 @@ import SectionHead from "./ui/SectionHead";
 
 export default function About() {
   return (
-    <section className="py-8 sm:py-12 lg:py-16 overflow-hidden bg-[#f8f1e7]">
-      <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 grid items-center gap-10 sm:gap-12 lg:gap-16 lg:grid-cols-2">
+    <section className="py-6 sm:py-8 lg:py-10 overflow-hidden bg-[#f8f1e7]">
+      <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 grid items-center gap-8 sm:gap-10 lg:gap-12 lg:grid-cols-2">
         {/* Chambers credentials */}
         <Reveal variants={fadeLeft} className="relative w-full max-w-[340px] xs:max-w-md sm:max-w-lg lg:max-w-none mx-auto mb-8 sm:mb-10 lg:mb-0">
-          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-t-[999px] rounded-b-[2rem] sm:rounded-b-[2.5rem] border-[3px] sm:border-4 border-[#d9b36c]/50 shadow-2xl bg-forest-950">
+          <div className="relative aspect-[5/6] sm:aspect-[1/1] lg:aspect-[6/5] xl:aspect-[4/3] w-full overflow-hidden rounded-t-[999px] rounded-b-[2rem] sm:rounded-b-[2.5rem] border-[3px] sm:border-4 border-[#d9b36c]/50 shadow-2xl bg-forest-950">
             <Img src={about.image} alt="Veyra Legal senior counsel chambers" sizes="(max-width:640px) 90vw, (max-width:1024px) 70vw, 50vw" priority />
           </div>
           <motion.div

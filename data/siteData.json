@@ -466,9 +466,9 @@
             "titleStart": "An Unyielding Bastion",
             "titleMiddle": "of Justice &",
             "titleHighlight": "Strategic Legal Counsel",
-            "description": "Veyra Legal is a premier full-service law firm of Advocates & Legal Consultants providing formidable representation before the Supreme Court of India, High Courts, and Arbitral Tribunals worldwide — combining decades of appellate advocacy with sharp corporate acumen to resolve high-stakes disputes with precision and uncompromising confidentiality.",
+            "description": "Veyra Legal is a premier full-service law firm of Advocates & Legal Consultants, representing clients before the Supreme Court of India, High Courts, and Arbitral Tribunals — combining decades of appellate advocacy with sharp corporate acumen to resolve high-stakes disputes with precision and uncompromising confidentiality.",
             "paragraphs": [
-              "Veyra Legal is a premier full-service law firm of Advocates & Legal Consultants providing formidable representation before the Supreme Court of India, High Courts, and Arbitral Tribunals worldwide — combining decades of appellate advocacy with sharp corporate acumen to resolve high-stakes disputes with precision and uncompromising confidentiality."
+              "Veyra Legal is a premier full-service law firm of Advocates & Legal Consultants, representing clients before the Supreme Court of India, High Courts, and Arbitral Tribunals — combining decades of appellate advocacy with sharp corporate acumen to resolve high-stakes disputes with precision and uncompromising confidentiality."
             ],
             "image": "/about-chambers.webp",
             "image2": "/team-vikramaditya.webp",
@@ -482,11 +482,11 @@
             "mission": [
               {
                 "title": "Our Mission",
-                "text": "Champion our clients' constitutional, commercial, and personal rights through rigorous legal craft, incisive advocacy, and ethical integrity."
+                "text": "Champion our clients' constitutional, commercial, and personal rights through rigorous advocacy and ethical integrity."
               },
               {
                 "title": "Our Vision",
-                "text": "To stand as the most authoritative and trusted law firm, setting the standard for courtroom excellence and client-first advocacy."
+                "text": "To be the most trusted law firm, setting the standard for courtroom excellence and client-first advocacy."
               }
             ],
             "features": [
@@ -525,7 +525,7 @@
             "titleStart": "Decades of Trial Advocacy,",
             "titleMiddle": "Protecting",
             "titleHighlight": "Client Rights",
-            "description": "Veyra Legal is a premier full-service law firm of Advocates & Legal Consultants providing formidable representation before the Supreme Court of India, High Courts, and Arbitral Tribunals worldwide — combining decades of appellate advocacy with sharp corporate acumen to resolve high-stakes disputes with precision and uncompromising confidentiality."
+            "description": "Veyra Legal is a premier full-service law firm of Advocates & Legal Consultants, representing clients before the Supreme Court of India, High Courts, and Arbitral Tribunals — combining decades of appellate advocacy with sharp corporate acumen to resolve high-stakes disputes with precision and uncompromising confidentiality."
           }
         }
       },
@@ -2840,10 +2840,6 @@
         "href": "#cases"
       },
       {
-        "label": "Insights",
-        "href": "#insights"
-      },
-      {
         "label": "FAQ",
         "href": "#faq"
       }
@@ -2870,10 +2866,6 @@
         {
           "label": "Landmark",
           "href": "#cases"
-        },
-        {
-          "label": "Insights",
-          "href": "#insights"
         },
         {
           "label": "FAQ",
@@ -3076,7 +3068,7 @@
       "eyebrow": "About Us",
       "title": "Unyielding Justice &\nStrategic Counsel",
       "text": [
-        "Veyra Legal is a premier full-service law firm of Advocates & Legal Consultants providing formidable representation before the Supreme Court of India, High Courts, and Arbitral Tribunals worldwide — combining decades of appellate advocacy with sharp corporate acumen to resolve high-stakes disputes with precision and uncompromising confidentiality."
+        "Veyra Legal is a premier full-service law firm of Advocates & Legal Consultants, representing clients before the Supreme Court of India, High Courts, and Arbitral Tribunals — combining decades of appellate advocacy with sharp corporate acumen to resolve high-stakes disputes with precision and uncompromising confidentiality."
       ],
       "image": "/about-chambers.webp",
       "image2": "/team-vikramaditya.webp",
@@ -3089,11 +3081,11 @@
       "mission": [
         {
           "title": "Our Mission",
-          "text": "Champion our clients' constitutional, commercial, and personal rights through rigorous legal craft, incisive advocacy, and ethical integrity."
+          "text": "Champion our clients' constitutional, commercial, and personal rights through rigorous advocacy and ethical integrity."
         },
         {
           "title": "Our Vision",
-          "text": "To stand as the most authoritative and trusted law firm, setting the standard for courtroom excellence and client-first advocacy."
+          "text": "To be the most trusted law firm, setting the standard for courtroom excellence and client-first advocacy."
         }
       ],
       "badge": {
